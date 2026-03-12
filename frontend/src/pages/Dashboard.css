@@ -1,0 +1,708 @@
+.dashboard-wrapper {
+  position: relative;
+  min-height: calc(100vh - 70px);
+  overflow: hidden;
+}
+
+/* Professional Background with Indian Railway Heritage */
+.dashboard-bg {
+  position: fixed;
+  top: 70px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 0;
+  background: linear-gradient(135deg, #FFF9F0 0%, #FFF5E6 50%, #FFF9F0 100%);
+  overflow: hidden;
+}
+
+/* Heritage Layer - Railway Tracks - More Subtle */
+.heritage-layer {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  opacity: 0.05;
+}
+
+.track-pattern {
+  position: absolute;
+  width: 100%;
+  height: 3px;
+  background: repeating-linear-gradient(
+    90deg,
+    #8B4513 0px,
+    #8B4513 30px,
+    transparent 30px,
+    transparent 50px
+  );
+  top: 25%;
+}
+
+.track-pattern::before,
+.track-pattern::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 2px;
+  background: #654321;
+}
+
+.track-pattern::before {
+  top: -6px;
+}
+
+.track-pattern::after {
+  bottom: -6px;
+}
+
+.track-2 {
+  top: 75%;
+}
+
+/* Indian Monuments - Very Subtle Background */
+.monuments-layer {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  opacity: 0.08;
+}
+
+.monument {
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  filter: grayscale(30%) brightness(1.2);
+  animation: float 8s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+.taj-mahal {
+  top: 10%;
+  right: 10%;
+  background-image: url('/image/monuments/Taj Mahal.jpeg');
+  animation-delay: 0s;
+}
+
+.gateway {
+  bottom: 15%;
+  left: 8%;
+  background-image: url('/image/monuments/kashi.jpeg');
+  animation-delay: 2s;
+}
+
+.lotus-temple {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 200px;
+  height: 200px;
+  opacity: 0.06;
+  background-image: url('/image/patterns/Kaleidoscope of India \'s Beauty.jpeg');
+  border-radius: 50%;
+  animation: rotateFloat 20s ease-in-out infinite;
+}
+
+@keyframes rotateFloat {
+  0%, 100% { transform: translate(-50%, -50%) rotate(0deg) scale(1); }
+  50% { transform: translate(-50%, -50%) rotate(180deg) scale(1.05); }
+}
+
+/* Heritage Train - Subtle */
+.heritage-train {
+  position: absolute;
+  top: 23%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 1;
+  opacity: 0.3;
+  filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.2));
+}
+
+.train-engine {
+  font-size: 40px;
+}
+
+.train-coaches {
+  display: flex;
+  gap: 4px;
+}
+
+.coach {
+  width: 30px;
+  height: 20px;
+  border-radius: 3px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.coach.saffron {
+  background: #FF9933;
+}
+
+.coach.white {
+  background: #FFFFFF;
+  border: 2px solid #ddd;
+}
+
+.coach.green {
+  background: #138808;
+}
+
+/* Ashoka Chakra - Subtle */
+.ashoka-chakra-bg {
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0.03;
+  animation: rotateChakra 120s linear infinite;
+}
+
+@keyframes rotateChakra {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+.chakra-center {
+  position: absolute;
+  width: 50px;
+  height: 50px;
+  background: #000080;
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border: 4px solid #000080;
+}
+
+.chakra-spoke {
+  position: absolute;
+  width: 3px;
+  height: 200px;
+  background: #000080;
+  top: 50%;
+  left: 50%;
+  transform-origin: center top;
+  margin-left: -1.5px;
+}
+
+/* Cultural Patterns - Very Subtle */
+.cultural-patterns {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  opacity: 0.06;
+}
+
+.pattern {
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  background-size: cover;
+  background-position: center;
+  border-radius: 50%;
+  filter: blur(2px) brightness(1.2);
+}
+
+.rangoli {
+  top: 15%;
+  left: 15%;
+  background-image: url('/image/patterns/American Indian National Patterns Stock Illustration - Illustration of geometric, aztec_ 6864486 (1).jpeg');
+  animation: pulse 8s ease-in-out infinite;
+}
+
+.mandala {
+  bottom: 20%;
+  right: 15%;
+  background-image: url('/image/patterns/Paisleys and Indian Elephants cw3.jpeg');
+  animation: pulse 10s ease-in-out infinite;
+}
+
+.paisley {
+  top: 60%;
+  left: 5%;
+  width: 180px;
+  height: 180px;
+  background-image: url('/image/patterns/Kaleidoscope of India \'s Beauty.jpeg');
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.06; transform: scale(1); }
+  50% { opacity: 0.1; transform: scale(1.05); }
+}
+
+/* Floating Cultural Elements - Subtle */
+.floating-element {
+  position: absolute;
+  font-size: 24px;
+  pointer-events: none;
+  opacity: 0.08;
+  filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.1));
+}
+
+/* Heritage Gallery Section */
+.heritage-gallery {
+  margin-top: 40px;
+  padding: 32px;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  border-left: 4px solid #FF9933;
+}
+
+.gallery-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.gallery-header h2 {
+  font-size: 28px;
+  font-weight: 700;
+  color: #212529;
+  margin-bottom: 8px;
+}
+
+.gallery-header p {
+  font-size: 14px;
+  color: #6c757d;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+.gallery-card {
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.gallery-image {
+  width: 100%;
+  height: 220px;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+.gallery-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 20px;
+  background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 100%);
+  color: white;
+}
+
+.gallery-overlay h3 {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.gallery-overlay p {
+  font-size: 13px;
+  opacity: 0.9;
+}
+
+/* Monuments Section */
+.monuments-section {
+  margin-top: 40px;
+  padding: 32px;
+  background: linear-gradient(135deg, rgba(255, 153, 51, 0.05) 0%, rgba(19, 136, 8, 0.05) 100%);
+  border-radius: 16px;
+  border: 2px solid rgba(255, 153, 51, 0.2);
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.section-header h2 {
+  font-size: 28px;
+  font-weight: 700;
+  color: #212529;
+  margin-bottom: 8px;
+}
+
+.section-header p {
+  font-size: 14px;
+  color: #6c757d;
+}
+
+.monuments-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.monument-card {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.monument-card:hover {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.monument-image {
+  width: 100%;
+  height: 180px;
+  background-size: cover;
+  background-position: center;
+}
+
+.monument-info {
+  padding: 16px;
+  text-align: center;
+}
+
+.monument-info h4 {
+  font-size: 16px;
+  font-weight: 700;
+  color: #212529;
+  margin-bottom: 4px;
+}
+
+.monument-info span {
+  font-size: 12px;
+  color: #6c757d;
+}
+
+/* Dashboard Content */
+.dashboard-content {
+  position: relative;
+  z-index: 10;
+  padding-top: 20px;
+}
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
+  padding: 24px;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  backdrop-filter: blur(10px);
+  border: 2px solid rgba(255, 153, 51, 0.2);
+}
+
+.title-icon {
+  font-size: 36px;
+  margin-right: 12px;
+  display: inline-block;
+  animation: wave 2s ease-in-out infinite;
+}
+
+@keyframes wave {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-10deg); }
+  75% { transform: rotate(10deg); }
+}
+
+.page-title {
+  font-size: 36px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #FF9933 0%, #138808 50%, #000080 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+}
+
+.page-subtitle {
+  font-size: 16px;
+  color: var(--text-light);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.hindi-text {
+  font-weight: 700;
+  color: #FF9933;
+  font-size: 18px;
+}
+
+.live-indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  color: white;
+  border-radius: 20px;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 1px;
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+}
+
+.live-dot {
+  width: 8px;
+  height: 8px;
+  background: white;
+  border-radius: 50%;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.2); }
+}
+
+/* Dashboard Grid */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+/* Modern Stat Cards */
+.stat-card-modern {
+  position: relative;
+  background: white;
+  border-radius: 20px;
+  padding: 0;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  border: 2px solid transparent;
+}
+
+.stat-card-modern:hover {
+  border-color: rgba(255, 153, 51, 0.3);
+  transform: translateY(-8px) scale(1.02);
+}
+
+.card-pattern {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  opacity: 0.05;
+  background-size: 30px 30px;
+}
+
+.card-pattern[data-pattern="saffron"] {
+  background-image: 
+    linear-gradient(45deg, #FF9933 25%, transparent 25%),
+    linear-gradient(-45deg, #FF9933 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #FF9933 75%),
+    linear-gradient(-45deg, transparent 75%, #FF9933 75%);
+}
+
+.card-pattern[data-pattern="green"] {
+  background-image: 
+    linear-gradient(45deg, #138808 25%, transparent 25%),
+    linear-gradient(-45deg, #138808 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #138808 75%),
+    linear-gradient(-45deg, transparent 75%, #138808 75%);
+}
+
+.card-pattern[data-pattern="navy"] {
+  background-image: 
+    linear-gradient(45deg, #000080 25%, transparent 25%),
+    linear-gradient(-45deg, #000080 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #000080 75%),
+    linear-gradient(-45deg, transparent 75%, #000080 75%);
+}
+
+.card-pattern[data-pattern="blue"] {
+  background-image: 
+    linear-gradient(45deg, #2563eb 25%, transparent 25%),
+    linear-gradient(-45deg, #2563eb 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #2563eb 75%),
+    linear-gradient(-45deg, transparent 75%, #2563eb 75%);
+}
+
+.stat-card-content {
+  position: relative;
+  z-index: 2;
+  padding: 24px;
+}
+
+.stat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.stat-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+.stat-trend {
+  color: #10b981;
+  opacity: 0.7;
+}
+
+.stat-body {
+  margin-bottom: 16px;
+}
+
+.stat-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-light);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+
+.stat-value-modern {
+  font-size: 48px;
+  font-weight: 800;
+  line-height: 1;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.loading-dots {
+  animation: blink 1.4s infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.stat-footer {
+  margin-top: 16px;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 6px;
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Quick Stats Banner */
+.quick-stats-banner {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  background: linear-gradient(135deg, #FF9933 0%, #FF7700 50%, #FF9933 100%);
+  padding: 24px;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(255, 153, 51, 0.3);
+  color: white;
+  margin-top: 32px;
+}
+
+.banner-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.banner-label {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  opacity: 0.9;
+}
+
+.banner-value {
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.status-active {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.banner-divider {
+  width: 2px;
+  height: 40px;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .dashboard-header {
+    flex-direction: column;
+    gap: 16px;
+    text-align: center;
+  }
+  
+  .page-title {
+    font-size: 28px;
+    justify-content: center;
+  }
+  
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .quick-stats-banner {
+    flex-direction: column;
+    gap: 20px;
+  }
+  
+  .banner-divider {
+    width: 100%;
+    height: 2px;
+  }
+  
+  .moving-train {
+    font-size: 32px;
+  }
+  
+  .ashoka-chakra {
+    width: 200px;
+    height: 200px;
+  }
+}

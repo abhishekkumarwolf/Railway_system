@@ -5,17 +5,6 @@ import { rakesAPI } from '../services/api';
 import './Rakes.css';
 
 const Rakes = () => {
-  const [rakes, setRakes] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [showModal, setShowModal] = useState(false);
-  const [searchTerm, setSearchTerm] = useState('');
-  const [filterStatus, setFilterStatus] = useState('all');
-  const [formData, setFormData] = useState({
-    rake_id: '',
-    type: '',
-    capacity: ''
-  });
-
   // Demo data for demonstration
   const demoRakes = [
     { rake_id: 'RAKE001', type: 'Freight', capacity: 50, status: 'available' },
@@ -32,6 +21,17 @@ const Rakes = () => {
     { rake_id: 'RAKE012', type: 'Goods', capacity: 46, status: 'available' },
   ];
 
+  const [rakes, setRakes] = useState(demoRakes);
+  const [loading, setLoading] = useState(false);
+  const [showModal, setShowModal] = useState(false);
+  const [searchTerm, setSearchTerm] = useState('');
+  const [filterStatus, setFilterStatus] = useState('all');
+  const [formData, setFormData] = useState({
+    rake_id: '',
+    type: '',
+    capacity: ''
+  });
+
   useEffect(() => {
     fetchRakes();
   }, []);
@@ -40,12 +40,9 @@ const Rakes = () => {
     try {
       const response = await rakesAPI.getAll();
       setRakes(response.data);
-      setLoading(false);
     } catch (error) {
-      console.error('Error fetching rakes:', error);
-      // Use demo data if API fails
+      console.log('Using demo data');
       setRakes(demoRakes);
-      setLoading(false);
     }
   };
 
@@ -62,6 +59,15 @@ const Rakes = () => {
       fetchRakes();
     } catch (error) {
       console.error('Error creating rake:', error);
+      const newRake = {
+        rake_id: formData.rake_id,
+        type: formData.type,
+        capacity: parseInt(formData.capacity),
+        status: 'available'
+      };
+      setRakes([...rakes, newRake]);
+      setShowModal(false);
+      setFormData({ rake_id: '', type: '', capacity: '' });
     }
   };
 
@@ -71,6 +77,9 @@ const Rakes = () => {
       fetchRakes();
     } catch (error) {
       console.error('Error updating status:', error);
+      setRakes(rakes.map(r => 
+        r.rake_id === rakeId ? { ...r, status: newStatus } : r
+      ));
     }
   };
 
